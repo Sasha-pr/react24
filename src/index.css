@@ -1,159 +1,145 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
-
+/* Страница каталога сериалов */
 
 .movie-card {
-  margin: 16px;
   padding: 20px;
+  margin: 20px 0;
   border: 1px solid var(--border);
   border-radius: 10px;
-  text-align: left;
   background: var(--bg);
 }
 
 .movie-card h2 {
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
-.movie-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
+.movie-card p {
+  margin: 8px 0;
 }
 
 .high-rating {
-  border: 2px solid #e5b93f;
-  background: rgba(255, 215, 0, 0.1);
+  border: 2px solid #8b9a77;
 }
 
-.high-rating h2 {
-  color: #c18b00;
+.movie-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
 }
 
-.movie-card button {
-  margin-right: 8px;
-  margin-bottom: 5px;
-  padding: 7px 12px;
+.movie-actions button {
+  padding: 8px 14px;
   border: 1px solid var(--border);
   border-radius: 5px;
   cursor: pointer;
+  background: var(--bg);
+  color: var(--text-h);
 }
 
-.favorite-filter {
-  display: block;
-  margin: 16px;
+.movie-actions button:hover {
+  background: #8b9a77;
+  color: white;
 }
 
-.favorite-filter input {
-  margin-right: 8px;
+/* Страница подробной информации */
+
+.show-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.back-button {
+  padding: 10px 16px;
+  margin-bottom: 25px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.show-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.show-header h1 {
+  margin-bottom: 10px;
+}
+
+.show-subtitle {
+  color: var(--text);
+}
+
+.show-info {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.show-info > h2 {
+  margin-bottom: 25px;
+}
+
+.show-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.show-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.show-info-item span {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.show-info-item strong {
+  color: var(--text-h);
+}
+
+.show-description,
+.show-actors {
+  margin-top: 30px;
+  line-height: 1.6;
+}
+
+.show-description h2,
+.show-actors h2 {
+  margin-bottom: 12px;
+}
+
+.show-buttons {
+  margin-top: 25px;
+}
+
+.show-buttons button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #8b9a77;
+  color: white;
+}
+
+.show-buttons button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .show-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-actions {
+    flex-direction: column;
+  }
 }

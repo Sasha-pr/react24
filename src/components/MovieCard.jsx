@@ -1,30 +1,27 @@
-
-function MovieCard({ movie, onDelete, onToggleFavorite }) {
+function MovieCard({ movie, onDelete, onToggleFavorite, onShowClick }) {
   return (
-    <article
-      className={
-        movie.rating > 8.5
-          ? "movie-card high-rating"
-          : "movie-card"
-      }
-    >
+    <div className={`movie-card ${movie.rating > 8.5 ? "high-rating" : ""}`}>
       <h2>{movie.title}</h2>
 
-      <p className="movie-meta">
-        <span>Год: {movie.year}</span>
-        <span>Жанр: {movie.genre}</span>
-        <span>Рейтинг: {movie.rating}</span>
-        <span>Страна: {movie.country}</span>
-      </p>
+      <p>Год выпуска: {movie.year}</p>
+      <p>Жанр: {movie.genre}</p>
+      <p>Рейтинг: {movie.rating}</p>
+      <p>Страна: {movie.country}</p>
 
-      <button onClick={() => onToggleFavorite(movie.id)}>
-        {movie.isFavorite ? "★ В избранном" : "☆ В избранное"}
-      </button>
+      <div className="movie-actions">
+        <button onClick={() => onShowClick(movie.id)}>
+          Подробнее
+        </button>
 
-      <button onClick={() => onDelete(movie.id)}>
-        Удалить
-      </button>
-    </article>
+        <button onClick={() => onToggleFavorite(movie.id)}>
+          {movie.isFavorite ? "★ В избранном" : "☆ В избранное"}
+        </button>
+
+        <button onClick={() => onDelete(movie.id)}>
+          Удалить
+        </button>
+      </div>
+    </div>
   );
 }
 
